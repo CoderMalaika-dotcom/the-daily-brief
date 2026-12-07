@@ -1,0 +1,16 @@
+{
+  "_comment": "Copy this file to habits.json and edit it. Change names, add or remove lines, or reorder them. Set enabled to false to hide a habit without deleting it.",
+  "heading": "My Daily Habit Tracker",
+  "max_items": 10,
+  "habits": [
+    {"name": "Wake up", "enabled": true},
+    {"name": "Tahajjud", "enabled": true},
+    {"name": "Fajr", "enabled": true},
+    {"name": "Quran", "enabled": true},
+    {"name": "Soaked figs + iron", "enabled": true},
+    {"name": "Sunlight", "enabled": true},
+    {"name": "Yoga", "enabled": true},
+    {"name": "Oil pulling", "enabled": true},
+    {"name": "Protein-rich breakfast (20g)", "enabled": true}
+  ]
+}

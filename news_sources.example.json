@@ -1,0 +1,20 @@
+{
+  "_comment": "Copy this file to news_sources.json to customise. Each feed URL is tested in Stage 2; set enabled to false to switch one off. Reuters and AP no longer offer free public RSS feeds, so they are not listed.",
+  "sources": [
+    {"name": "BBC News - World", "publisher": "BBC", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "category": "world", "kind": "news", "enabled": true},
+    {"name": "Al Jazeera", "publisher": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "category": "world", "kind": "news", "enabled": true},
+    {"name": "The Guardian - World", "publisher": "The Guardian", "url": "https://www.theguardian.com/world/rss", "category": "world", "kind": "news", "enabled": true},
+    {"name": "The Guardian - Global Development", "publisher": "The Guardian", "url": "https://www.theguardian.com/global-development/rss", "category": "world", "kind": "news", "enabled": true},
+    {"name": "The Guardian - Environment", "publisher": "The Guardian", "url": "https://www.theguardian.com/environment/rss", "category": "world", "kind": "news", "enabled": true},
+    {"name": "UN News - All", "publisher": "United Nations", "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml", "category": "world", "kind": "official", "enabled": true},
+    {"name": "Dawn - Pakistan", "publisher": "Dawn", "url": "https://www.dawn.com/feeds/pakistan", "category": "pakistan", "kind": "news", "enabled": true},
+    {"name": "Dawn - Business", "publisher": "Dawn", "url": "https://www.dawn.com/feeds/business", "category": "pakistan", "kind": "news", "enabled": true},
+    {"name": "Business Recorder", "publisher": "Business Recorder", "url": "https://www.brecorder.com/feeds/latest-news", "category": "pakistan", "kind": "news", "enabled": true},
+    {"name": "BBC News - Science & Environment", "publisher": "BBC", "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", "category": "technology", "kind": "news", "enabled": true},
+    {"name": "BBC News - Technology", "publisher": "BBC", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "category": "technology", "kind": "news", "enabled": true},
+    {"name": "NASA News Releases", "publisher": "NASA", "url": "https://www.nasa.gov/news-release/feed/", "category": "technology", "kind": "official", "enabled": true},
+    {"name": "Nature", "publisher": "Nature", "url": "https://www.nature.com/nature.rss", "category": "technology", "kind": "research", "enabled": true},
+    {"name": "Science News", "publisher": "Science (AAAS)", "url": "https://www.science.org/rss/news_current.xml", "category": "technology", "kind": "news", "enabled": false, "_note": "Disabled: science.org blocks automated readers (HTTP 403)."},
+    {"name": "MIT Technology Review", "publisher": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/", "category": "technology", "kind": "news", "enabled": true}
+  ]
+}

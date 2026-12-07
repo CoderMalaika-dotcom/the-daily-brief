@@ -1,0 +1,9 @@
+# Everything is free and open source.
+feedparser>=6.0      # reads RSS news feeds
+jinja2>=3.1          # fills the HTML newspaper template
+playwright>=1.45     # headless Chromium: turns HTML into the A4 PDF
+pypdf>=4.0           # checks page count and page size
+pypdfium2>=4.0       # renders PDF pages to images for checking
+pillow>=10.0         # image handling for the checks
+pytest>=8.0          # automatic tests
+tzdata>=2024.1        # time-zone data (Windows has none built in)

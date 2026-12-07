@@ -1,0 +1,449 @@
+{
+ "_comment": "Kitchen-garden calendar for Islamabad / Rawalpindi (Pothohar, about 500-600 m). Edit freely for your own location. 'tasks' rotate by week of the month.",
+ "location": "Islamabad",
+ "months": {
+  "1": {
+   "season": "Peak winter. Days 15-18°C, nights near 0°C with frost on clear nights.",
+   "sow_direct": [
+    "Spinach (palak)",
+    "Coriander (dhania)",
+    "Radish (mooli)",
+    "Lettuce in a sunny sheltered spot"
+   ],
+   "transplant": [
+    "Onion seedlings",
+    "Bare-root fruit trees: fig, peach, plum, apricot, persimmon, pomegranate, grape"
+   ],
+   "nursery": [
+    "Tomato, chilli, capsicum and brinjal seeds in trays indoors or under plastic, for late-February transplanting"
+   ],
+   "harvest": [
+    "Peas",
+    "Carrots",
+    "Cauliflower",
+    "Cabbage",
+    "Spinach",
+    "Turnip",
+    "Methi"
+   ],
+   "care": "Water every 4-6 days, mid-morning only, so soil is not wet at night. Full sun is precious now; move pots to the sunniest wall.",
+   "tasks": [
+    "Cover tender seedlings with old dupatta or plastic sheet on frosty nights; remove in the morning.",
+    "Plant one bare-root fruit tree; keep the graft joint above soil level.",
+    "Start a seed tray of tomato and chilli on a sunny windowsill.",
+    "Side-dress peas and cauliflower with a handful of compost per plant."
+   ]
+  },
+  "2": {
+   "season": "Late winter to early spring. Frost risk fades by mid-February; days 18-22°C.",
+   "sow_direct": [
+    "Spinach",
+    "Coriander",
+    "Radish",
+    "Carrot (spring crop)",
+    "Potato tubers (early Feb)"
+   ],
+   "transplant": [
+    "Tomato, chilli, capsicum seedlings after mid-February",
+    "Fruit trees (last month for bare-root planting)"
+   ],
+   "nursery": [
+    "Bottle gourd, cucumber, bitter gourd in small pots under cover for early start"
+   ],
+   "harvest": [
+    "Peas",
+    "Carrots",
+    "Cabbage",
+    "Broccoli",
+    "Lettuce",
+    "Spinach"
+   ],
+   "care": "Water every 3-4 days. Increase as days warm. Full sun 6+ hours for fruiting vegetables.",
+   "tasks": [
+    "Prepare summer beds: mix 5 cm of compost into the top 15 cm of soil.",
+    "Harden off tray seedlings: put them outside a few hours daily for a week.",
+    "Prune fruit trees and grapevines before buds open.",
+    "Start a new compost heap with dry leaves and kitchen scraps."
+   ]
+  },
+  "3": {
+   "season": "Spring. Days 22-27°C, occasional storms and hail.",
+   "sow_direct": [
+    "Okra (bhindi) from late March",
+    "Cucumber",
+    "Bottle gourd (lauki)",
+    "Ridge gourd (tori)",
+    "Pumpkin (kaddu)",
+    "Tinda",
+    "Bitter gourd (karela)",
+    "Melon",
+    "Watermelon"
+   ],
+   "transplant": [
+    "Tomato",
+    "Chilli",
+    "Capsicum",
+    "Brinjal",
+    "Mint and basil cuttings or seedlings"
+   ],
+   "nursery": [
+    "Basil (niazbo/tulsi) seeds"
+   ],
+   "harvest": [
+    "Late carrots",
+    "Lettuce",
+    "Spinach",
+    "Coriander",
+    "Radish"
+   ],
+   "care": "Water every 2-3 days. Mulch with dry leaves or straw once seedlings are 10 cm tall.",
+   "tasks": [
+    "Sow gourds 2-3 cm deep; soak seeds overnight first for faster germination.",
+    "Put up a trellis or bamboo frame for gourds and cucumbers.",
+    "Stake tomatoes at transplanting so roots are not damaged later.",
+    "Check new leaves for aphids after every warm spell."
+   ]
+  },
+  "4": {
+   "season": "Warm spring. Days 28-33°C, soil warms quickly.",
+   "sow_direct": [
+    "Okra",
+    "Cowpea (lobia)",
+    "Cucumber",
+    "All gourds",
+    "Maize (corn)",
+    "Arvi (taro) tubers",
+    "Ginger and turmeric rhizomes"
+   ],
+   "transplant": [
+    "Brinjal",
+    "Chilli",
+    "Capsicum"
+   ],
+   "nursery": [],
+   "harvest": [
+    "Spring spinach",
+    "Coriander",
+    "Early cucumbers under cover"
+   ],
+   "care": "Water daily or alternate days depending on pot size; deep watering early morning. Mulch to keep roots cool.",
+   "tasks": [
+    "Mulch all beds 5 cm deep before the heat arrives.",
+    "Install yellow sticky traps for whitefly near tomatoes and brinjal.",
+    "Pinch the tips of basil to make it bushy.",
+    "Feed fruiting plants with vermicompost, 1 handful per pot."
+   ]
+  },
+  "5": {
+   "season": "Hot and dry. Days 35-40°C; strong sun and dusty winds.",
+   "sow_direct": [
+    "Okra",
+    "Cowpea (lobia)",
+    "Bottle gourd",
+    "Ridge gourd"
+   ],
+   "transplant": [],
+   "nursery": [],
+   "harvest": [
+    "Cucumber",
+    "Okra",
+    "Gourds",
+    "Tomato",
+    "Chilli",
+    "Mint"
+   ],
+   "care": "Water every day, early morning or after sunset. Give leafy plants afternoon shade (green net or a sheet).",
+   "tasks": [
+    "Hang fruit-fly traps (a little jaggery water with a drop of neem oil) near gourds.",
+    "Harvest okra every 2 days while tender.",
+    "Move pots off hot concrete onto bricks or wooden planks.",
+    "Collect seeds from the best spring coriander plants."
+   ]
+  },
+  "6": {
+   "season": "Peak heat before the monsoon. Days 38-42°C.",
+   "sow_direct": [
+    "Okra (second crop)",
+    "Cowpea",
+    "Gourds for the monsoon crop"
+   ],
+   "transplant": [],
+   "nursery": [
+    "Brinjal and chilli nursery for monsoon transplanting"
+   ],
+   "harvest": [
+    "Okra",
+    "Gourds",
+    "Cucumber",
+    "Brinjal",
+    "Chilli"
+   ],
+   "care": "Daily deep watering; mulch is essential. Avoid wetting leaves in strong sun.",
+   "tasks": [
+    "Clean drains and make sure pots have open drainage holes before the rains.",
+    "Shade-net leafy herbs; mint loves moisture.",
+    "Prepare compost for monsoon planting: sieve finished compost.",
+    "Remove yellow and diseased leaves to reduce fungus later."
+   ]
+  },
+  "7": {
+   "season": "Monsoon. Heavy rain, humid, 30-35°C.",
+   "sow_direct": [
+    "Okra",
+    "Cucumber",
+    "Gourds",
+    "Cowpea",
+    "Maize"
+   ],
+   "transplant": [
+    "Brinjal",
+    "Chilli",
+    "Evergreen fruit trees: citrus, guava, loquat (monsoon planting season)"
+   ],
+   "nursery": [],
+   "harvest": [
+    "Okra",
+    "Gourds",
+    "Brinjal",
+    "Chilli",
+    "Maize"
+   ],
+   "care": "Water only when the top 2-3 cm of soil is dry; rain is often enough. Drainage matters more than watering.",
+   "tasks": [
+    "Raise beds or tilt pots so water never stands around roots.",
+    "Watch for fungal spots; spray neem oil solution in the evening after rain stops.",
+    "Plant one citrus or guava sapling while the soil is moist.",
+    "Pick slugs and snails by hand in the evening."
+   ]
+  },
+  "8": {
+   "season": "Late monsoon. Humid, 30-34°C, rain showers.",
+   "sow_direct": [
+    "Late okra",
+    "Cucumber"
+   ],
+   "transplant": [
+    "Citrus, guava, loquat saplings"
+   ],
+   "nursery": [
+    "Cauliflower, cabbage and broccoli seeds in trays for September transplanting",
+    "Tomato for the autumn crop"
+   ],
+   "harvest": [
+    "Okra",
+    "Gourds",
+    "Brinjal",
+    "Chilli",
+    "Cucumber"
+   ],
+   "care": "Water only when needed; keep nursery trays under light shade and out of heavy rain.",
+   "tasks": [
+    "Sow winter brassica nursery in trays with fine compost mix.",
+    "Start enriching winter beds with leaf mould and compost.",
+    "Cut back leggy summer plants to encourage a second flush.",
+    "Save okra and gourd seeds from fully mature fruits."
+   ]
+  },
+  "9": {
+   "season": "Post-monsoon. Days 30-33°C, nights start cooling.",
+   "sow_direct": [
+    "Carrot",
+    "Radish",
+    "Turnip",
+    "Spinach",
+    "Coriander",
+    "Methi (fenugreek)",
+    "Lettuce (late September)"
+   ],
+   "transplant": [
+    "Cauliflower",
+    "Cabbage",
+    "Broccoli",
+    "Autumn tomato"
+   ],
+   "nursery": [
+    "Onion nursery (late September)"
+   ],
+   "harvest": [
+    "Last gourds and okra",
+    "Brinjal",
+    "Chilli"
+   ],
+   "care": "Water every 1-2 days for new sowings; keep seed beds moist until germination.",
+   "tasks": [
+    "Clear finished summer plants and add them to compost.",
+    "Mix 1 part compost into 2 parts soil for winter beds.",
+    "Sow carrots thinly in rows and thin to 5 cm apart later.",
+    "Transplant brassica seedlings in the evening and water well."
+   ]
+  },
+  "10": {
+   "season": "Best sowing month. Days 25-30°C, cool nights.",
+   "sow_direct": [
+    "Peas (matar)",
+    "Carrot",
+    "Radish",
+    "Turnip",
+    "Spinach",
+    "Methi",
+    "Coriander",
+    "Lettuce",
+    "Mustard greens (sarson)",
+    "Garlic cloves",
+    "Broad beans"
+   ],
+   "transplant": [
+    "Cauliflower",
+    "Cabbage",
+    "Broccoli",
+    "Strawberry runners"
+   ],
+   "nursery": [
+    "Onion"
+   ],
+   "harvest": [
+    "Autumn tomato",
+    "Chilli",
+    "Brinjal"
+   ],
+   "care": "Water every 2-3 days. Most winter vegetables need 5-6 hours of sun.",
+   "tasks": [
+    "Sow peas with a small trellis or twigs for support.",
+    "Plant garlic cloves pointed end up, 3-4 cm deep.",
+    "Plant strawberries with the crown at soil level, not buried.",
+    "Collect fallen leaves now for leaf mould next year."
+   ]
+  },
+  "11": {
+   "season": "Autumn to early winter. Days 20-24°C, nights 6-10°C.",
+   "sow_direct": [
+    "Spinach",
+    "Coriander",
+    "Lettuce",
+    "Radish",
+    "Peas (early November)",
+    "Garlic (early November)"
+   ],
+   "transplant": [
+    "Onion seedlings (late November)",
+    "Cabbage and cauliflower (last batch)"
+   ],
+   "nursery": [],
+   "harvest": [
+    "Radish",
+    "Turnip",
+    "Methi",
+    "Spinach",
+    "Early cauliflower"
+   ],
+   "care": "Water every 3-4 days, in the morning. Remove shade nets so plants get full winter sun.",
+   "tasks": [
+    "Bag fallen leaves and start a leaf-mould pile.",
+    "Thin carrot and radish rows so roots can grow.",
+    "Mulch garlic and onion beds lightly with dry leaves.",
+    "Check cabbage and cauliflower leaves for green caterpillars and hand-pick them."
+   ]
+  },
+  "12": {
+   "season": "Early winter. Days 15-19°C, nights 2-5°C; first frosts possible late December.",
+   "sow_direct": [
+    "Spinach, coriander and lettuce in the sunniest sheltered spot",
+    "Peas only in mild, sunny gardens"
+   ],
+   "transplant": [
+    "Onion seedlings",
+    "Bare-root fruit trees: fig, peach, plum, apricot, persimmon, pomegranate, grape"
+   ],
+   "nursery": [
+    "Late December: tomato and chilli in trays indoors"
+   ],
+   "harvest": [
+    "Spinach",
+    "Methi",
+    "Radish",
+    "Turnip",
+    "Carrot",
+    "Cauliflower",
+    "Cabbage",
+    "Lettuce"
+   ],
+   "care": "Water every 4-5 days in the late morning; avoid evening watering. Keep frost covers ready.",
+   "tasks": [
+    "Pile fallen autumn leaves into a leaf-mould heap; Islamabad's trees give plenty now.",
+    "Plant a fig sapling in a sunny spot; figs grow well in Islamabad.",
+    "Keep an old sheet or plastic ready to cover seedlings on clear, still nights.",
+    "Feed winter greens with a thin layer of compost after each cutting."
+   ]
+  }
+ },
+ "guides": [
+  {
+   "id": "soil",
+   "title": "Pot and bed soil mix",
+   "text": "Mix 1 part garden soil, 1 part well-rotted compost or leaf mould, and 1 part river sand (or soaked coco peat). For pots, add 1 handful of vermicompost per 10 litres. The mix should crumble in your hand and drain within a minute after watering.",
+   "illustration": "pot",
+   "group": "method"
+  },
+  {
+   "id": "compost",
+   "title": "Kitchen-waste compost",
+   "text": "Layer 1 bucket of greens (vegetable peels, tea leaves, fruit scraps) with 2-3 buckets of browns (dry leaves, shredded cardboard). Keep it as damp as a wrung-out sponge and turn it weekly. No meat, oil or dairy. Ready in 2-3 months in summer, 4-5 in winter, when it smells earthy.",
+   "illustration": "compost",
+   "group": "fertility"
+  },
+  {
+   "id": "vermicompost",
+   "title": "Vermicompost",
+   "text": "Red wiggler worms (Eisenia fetida) are sold by many nurseries and online sellers in Pakistan. Keep them in a shaded tub with moist shredded paper and kitchen scraps. Use the finished castings at 1-2 handfuls per pot monthly, or 1 part castings to 4 parts soil for seedlings.",
+   "illustration": "compost",
+   "group": "fertility"
+  },
+  {
+   "id": "manure",
+   "title": "Farmyard manure safely",
+   "text": "Use only well-rotted manure, aged 4-6 months until dark, crumbly and odourless. Fresh manure can burn roots and may carry harmful bacteria, so never put it around growing vegetables. Dig rotted manure into beds 2-3 weeks before sowing, about 2-3 kg per square metre.",
+   "illustration": "pot",
+   "group": "fertility"
+  },
+  {
+   "id": "leafmould",
+   "title": "Leaf mould",
+   "text": "Fill a jute bag or a wire ring with fallen leaves, wet them and leave them in a shady corner. Turn occasionally. In 6-12 months they become dark, soft leaf mould, an excellent free soil improver and seed-sowing mix.",
+   "illustration": "compost",
+   "group": "fertility"
+  },
+  {
+   "id": "neem",
+   "title": "Neem spray for pests",
+   "text": "Mix 5 ml cold-pressed neem oil with 2-3 drops of liquid soap in 1 litre of lukewarm water; shake well. Spray under leaves in the evening, once a week, against aphids, whitefly and mites. Test on a few leaves first, and harvest after a day and wash produce.",
+   "illustration": "seedling",
+   "group": "pest"
+  },
+  {
+   "id": "pests",
+   "title": "Prevent pests the organic way",
+   "text": "Check leaf undersides twice a week. Wash aphids off with a strong water jet, hand-pick caterpillars, and use yellow sticky cards for whitefly. Grow coriander, marigold and basil between vegetables to attract helpful insects. Healthy soil and correct spacing prevent most problems.",
+   "illustration": "seedling",
+   "group": "pest"
+  },
+  {
+   "id": "sowing",
+   "title": "Direct sowing or transplanting",
+   "text": "Root crops (carrot, radish, turnip), peas, beans, okra, spinach and coriander dislike being moved: sow them directly. Tomato, chilli, capsicum, brinjal, cabbage, cauliflower and onion are best raised in trays and transplanted at 4-6 true leaves, in the evening. Sow seeds about 2-3 times as deep as their size.",
+   "illustration": "seedling",
+   "group": "method"
+  },
+  {
+   "id": "water",
+   "title": "Watering and sunlight",
+   "text": "Water deeply at the root, not the leaves, when the top 2-3 cm of soil is dry. Fruiting vegetables need 6-8 hours of direct sun; leafy greens and herbs manage with 4-5. Mulch saves up to half the water in summer.",
+   "illustration": "pot",
+   "group": "method"
+  }
+ ],
+ "seed_sources": "Seeds and seedlings: local nurseries and seed shops, the NARC (National Agricultural Research Centre, Park Road) outlet when stocked, and established Pakistani seed companies. Prefer open-pollinated (desi) varieties if you want to save your own seeds.",
+ "always": {
+  "soil": "Pot mix: 1 part garden soil, 1 part compost or leaf mould, 1 part river sand or coco peat.",
+  "method": "Sow root crops, peas, beans, okra, spinach and coriander directly; raise tomato, chilli, brinjal, cabbage, cauliflower and onion in trays and transplant at 4-6 leaves."
+ }
+}

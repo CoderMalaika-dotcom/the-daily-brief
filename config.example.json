@@ -1,0 +1,93 @@
+{
+  "_comment": "Copy this file to config.json and edit config.json. Never put passwords or tokens in this file; use the .env file for those.",
+  "newspaper": {
+    "name": "THE DAILY BRIEF",
+    "tagline": "Understand the World. Prepare for Tomorrow.",
+    "language": "en",
+    "reflection_language": "ur"
+  },
+  "location": {
+    "country": "Pakistan",
+    "country_code": "PK",
+    "city": "Islamabad",
+    "timezone": "Asia/Karachi",
+    "latitude": 33.6844,
+    "longitude": 73.0479
+  },
+  "currency": {
+    "code": "PKR",
+    "grams_per_tola": 11.6638
+  },
+  "prices": {
+    "max_age_days": 1
+  },
+  "news": {
+    "sources_file": "news_sources.json",
+    "max_age_hours": 24,
+    "stories_per_section": {
+      "world": 4,
+      "pakistan": 3,
+      "technology": 3
+    },
+    "exclude_title_patterns": ["^APOD", "^The Download", "newsletter", "podcast", "^Quiz", "^Wordle", "crossword"],
+    "priority_topics": [
+      "Agenda 2030", "Sustainable Development Goals", "food security", "GM crops",
+      "hybrid seeds", "gene editing", "seed patents", "seed law", "digital identity",
+      "digital currency", "data privacy", "climate policy", "water management",
+      "trade", "debt", "inflation", "IMF", "Pakistan"
+    ]
+  },
+  "sections": [
+    {"id": "quran", "title": "Quranic Reflection of the Day", "page": 1, "enabled": true},
+    {"id": "world", "title": "World Affairs & Policy Watch", "page": 1, "enabled": true},
+    {"id": "pakistan", "title": "Pakistan Watch", "page": 1, "enabled": true},
+    {"id": "technology", "title": "Technology & Science", "page": 2, "enabled": true},
+    {"id": "gardening", "title": "Kitchen Gardening", "page": 2, "enabled": true},
+    {"id": "prices", "title": "Gold & Silver Price Watch", "page": 2, "enabled": true},
+    {"id": "weather", "title": "Weather Today", "page": 2, "enabled": true},
+    {"id": "habits", "title": "My Daily Habit Tracker", "page": 2, "enabled": true},
+    {"id": "yoga", "title": "Yoga Pose of the Day", "page": 2, "enabled": true},
+    {"id": "journal", "title": "Daily Journal Prompt", "page": 2, "enabled": true}
+  ],
+  "quran": {
+    "urdu_translation": "Fateh Muhammad Jalandhari",
+    "avoid_repeat_days": 365
+  },
+  "gardening": {
+    "city": "Islamabad",
+    "region_note": "Pothohar plateau, humid subtropical; hot summers, monsoon Jul-Sep, cool winters with occasional frost."
+  },
+  "habits": {
+    "file": "habits.json"
+  },
+  "rotation": {
+    "yoga_avoid_repeat_days": 14,
+    "journal_avoid_repeat_days": 30
+  },
+  "appearance": {
+    "page_size": "A4",
+    "page_count": 2,
+    "margin_mm": 10,
+    "columns": 3,
+    "background_color": "#FFFDF8",
+    "text_color": "#1A1A1A",
+    "headline_font": "Playfair Display",
+    "body_font": "Source Serif 4",
+    "arabic_font": "Amiri Quran",
+    "urdu_font": "Noto Nastaliq Urdu",
+    "body_font_size_pt": 8.5,
+    "min_font_size_pt": 7.5
+  },
+  "delivery": {
+    "method": "local",
+    "output_dir": "output",
+    "keep_days": 14
+  },
+  "schedule": {
+    "generate_time_local": "05:30"
+  },
+  "ai_summary": {
+    "enabled": false,
+    "provider": "none"
+  }
+}

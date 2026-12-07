@@ -1,0 +1,24 @@
+# Personal settings and secrets (never commit these)
+config.json
+habits.json
+news_sources.json
+.env
+
+# Generated newspapers and personal history (used verses, poses, prompts)
+output/*
+!output/.gitkeep
+data/*
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

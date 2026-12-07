@@ -1,0 +1,88 @@
+# Builds The Daily Brief every morning and (optionally) emails it or sends it to Telegram.
+# The PDF is also attached to each run under "Artifacts" for 14 days.
+name: Daily newspaper
+
+on:
+  schedule:
+    # 00:30 UTC = 05:30 in Pakistan (UTC+5). Run `python -m daily_brief cron` to get your own line.
+    # GitHub may start scheduled runs a few minutes late.
+    - cron: "30 0 * * *"
+  workflow_dispatch: {}        # adds a "Run workflow" button for manual runs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Karachi
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
+      EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO }}
+      # Email if its secrets exist, else Telegram if its secrets exist, else just keep the PDF.
+      DAILY_BRIEF_DELIVERY: ${{ secrets.EMAIL_APP_PASSWORD != '' && 'email' || (secrets.TELEGRAM_BOT_TOKEN != '' && 'telegram' || 'local') }}
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+      AI_MODEL: ${{ secrets.AI_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Install the Chromium browser used for printing
+        run: python -m playwright install --with-deps chromium
+
+      # Your private settings live in repository secrets, never in the code.
+      - name: Write private settings (if provided)
+        env:
+          CONFIG_JSON: ${{ secrets.CONFIG_JSON }}
+          HABITS_JSON: ${{ secrets.HABITS_JSON }}
+          NEWS_SOURCES_JSON: ${{ secrets.NEWS_SOURCES_JSON }}
+        run: |
+          if [ -n "$CONFIG_JSON" ]; then printf '%s' "$CONFIG_JSON" > config.json; fi
+          if [ -n "$HABITS_JSON" ]; then printf '%s' "$HABITS_JSON" > habits.json; fi
+          if [ -n "$NEWS_SOURCES_JSON" ]; then printf '%s' "$NEWS_SOURCES_JSON" > news_sources.json; fi
+          python -m daily_brief check
+
+      # Remembers which verses, poses and prompts were used, so they rotate.
+      - name: Restore rotation history
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+
+      - name: Build today's newspaper
+        run: python -m daily_brief build
+
+      - name: Save rotation history
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: history-${{ github.run_id }}
+
+      - name: Attach the PDF to this run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-brief
+          path: |
+            output/*.pdf
+            output/preview/*.png
+          retention-days: 14
+          if-no-files-found: warn

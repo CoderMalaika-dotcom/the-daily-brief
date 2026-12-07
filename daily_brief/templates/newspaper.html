@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ cfg.newspaper.name }} · {{ date_long }}</title>
+<style>{{ css|safe }}</style>
+</head>
+<body>
+{% macro story_block(s, words, lead=False) %}
+<article class="story{% if lead %} lead{% endif %}">
+  <h3><a href="{{ s.link }}">{{ s.title }}</a></h3>
+  <div class="meta">{{ s.publisher }} · {{ s.date_text }}<span class="tag{% if s.label in ('Opinion','Analysis') %} solid{% endif %}">{{ s.label }}</span>{% if s.status %}<span class="tag">Policy: {{ s.status }}</span>{% endif %}</div>
+  {% if s.summary %}<p>{{ shorten(s.summary, words) }}</p>{% endif %}
+  {% if s.ai %}<dl class="explain">
+    {% for key, label in [('who','Who'),('objective','Aim'),('impact','For ordinary people'),('benefits_risks','Benefits / risks')] %}{% if s.ai.get(key) and s.ai[key] != 'Not stated' %}<dt>{{ label }}: </dt><dd>{{ s.ai[key] }}</dd>{% endif %}{% endfor %}
+  </dl>{% endif %}
+  <div class="link">{{ short_url(s.link) }}{% if s.also_reported_by %} · Also: {{ s.also_reported_by[:3]|join(', ') }}{% endif %}</div>
+</article>
+{% endmacro %}
+
+<!-- ======================= PAGE 1: FRONT ======================= -->
+<div class="page" id="page1">
+  {% if demo %}<div class="demo">DEMO EDITION · SAMPLE NEWS TEXT · NOT REAL REPORTING</div>{% endif %}
+  <div class="inner">
+    <header class="masthead">
+      <div class="name">{{ cfg.newspaper.name }}</div>
+      <div class="tagline">{{ cfg.newspaper.tagline }}</div>
+      <div class="dateline"><span>{{ cfg.location.city }} · {{ date_long }}</span><span>Faith · World · Pakistan</span><span>Edition {{ edition }}</span></div>
+    </header>
+
+    {% if verse and on.quran %}
+    <section class="quran" data-fit="quran">
+      <h2><span>Quranic Reflection of the Day</span><span class="urdu-label">تدبرِ قرآن</span></h2>
+      <div class="ayah">{{ verse.arabic }}</div>
+      <div class="ref">{{ verse.reference }}</div>
+      <div class="urdu translation">{{ verse.urdu }}</div>
+      <div class="roots urdu">
+        {% for r in verse.roots %}
+        <div class="root">
+          <div><span class="letters">{{ r.letters }}</span> · <b>{{ r.word }}</b></div>
+          <div><b>لغوی معنی:</b> {{ r.basic }}</div>
+          <div><b>آیت میں:</b> {{ r.in_verse }}</div>
+          <div><b>نکتہ:</b> {{ r.role }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="reflect urdu">
+        <p><b>تدبر:</b> {{ verse.reflection }}</p>
+        <p class="lesson"><b>آج کا عملی سبق:</b> {{ verse.lesson }}</p>
+      </div>
+      <div class="qnote"><div class="urdu">{{ translation_credit }} · {{ lexicon_note }}</div>{{ text_credit }}</div>
+    </section>
+    {% endif %}
+
+    <div class="news-row">
+      <section>
+        <h2><span>World Affairs &amp; Policy Watch</span><small>last {{ cfg.news.max_age_hours }} h · {{ world|length }} stories</small></h2>
+        <div class="cols cols-2" data-fit="world">
+          {% for s in world %}{{ story_block(s, p.world_words, loop.first) }}{% else %}<p class="empty">No verified world stories could be collected for this edition.</p>{% endfor %}
+        </div>
+      </section>
+      <section>
+        <h2><span>Pakistan Watch</span><small>{{ pakistan|length }} stories</small></h2>
+        <div class="cols cols-1" data-fit="pakistan">
+          {% for s in pakistan %}{{ story_block(s, p.pk_words) }}{% else %}<p class="empty">No Pakistan stories could be collected for this edition.</p>{% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="folio"><span>{{ cfg.newspaper.name }} · {{ date_short }}</span><span>Labels: Report = factual news · Analysis/Opinion = interpretation · Policy stage auto-detected from the text</span><span>Page 1 of 2</span></div>
+</div>
+
+<!-- ======================= PAGE 2: BACK ======================= -->
+<div class="page" id="page2">
+  <div class="inner">
+    <header class="runninghead"><span class="name">{{ cfg.newspaper.name }}</span><span>Knowledge &amp; Self-Reliance</span><span>{{ date_long }}</span></header>
+
+    {% if on.technology %}<section class="tech">
+      <h2><span>Technology &amp; Science</span><small>{{ tech|length }} stories</small></h2>
+      <div class="cols cols-3" data-fit="tech">
+        {% for s in tech %}{{ story_block(s, p.tech_words) }}{% else %}<p class="empty">No technology or science stories could be collected for this edition.</p>{% endfor %}
+      </div>
+    </section>{% endif %}
+
+    <div class="mid-row">
+      {% if on.gardening %}<section class="garden" data-fit="garden">
+        <h2><span>Kitchen Gardening · {{ garden.location }} Edition</span><small>{{ garden.month_name }}</small></h2>
+        <div class="gcols">
+          <p class="season">{{ garden.season }}</p>
+          <div class="task"><span class="k">This week's task:</span> {{ garden.task }}</div>
+          <ul>
+            {% if garden.sow_direct %}<li><span class="k">Sow directly:</span> {{ garden.sow_direct|join(', ') }}.</li>{% endif %}
+            {% if garden.transplant %}<li><span class="k">Transplant:</span> {{ garden.transplant|join(', ') }}.</li>{% endif %}
+            {% if garden.nursery and p.garden_full %}<li><span class="k">Nursery trays:</span> {{ garden.nursery|join(', ') }}.</li>{% endif %}
+            {% if p.garden_full %}<li><span class="k">Harvest now:</span> {{ garden.harvest|join(', ') }}.</li>{% endif %}
+          </ul>
+          <p><span class="k">Water &amp; sun:</span> {{ garden.care }}</p>
+          <figure>{{ garden.illustration|safe }}<figcaption>{{ garden.guide.title }}</figcaption></figure>
+          <p><span class="k">{{ garden.guide.title }}:</span> {{ garden.guide.text }}</p>
+          <p><span class="k">{{ garden.pest.title }}:</span> {{ garden.pest.text }}</p>
+          {% if p.garden_full %}<p><span class="k">{{ garden.method.title }}:</span> {{ garden.method.text }}</p>{% endif %}
+          {% if garden.always.soil and garden.method.id != "soil" %}<p><span class="k">Soil:</span> {{ garden.always.soil }}</p>{% endif %}
+          <p><span class="k">Safety:</span> never put fresh manure near growing vegetables; use only well-rotted manure or compost.</p>
+          {% if p.garden_full %}<p><span class="k">Where to buy:</span> {{ garden.seed_sources }}</p>{% endif %}
+        </div>
+      </section>{% else %}<div></div>{% endif %}
+
+      <aside class="side">
+        {% if on.prices %}<section class="prices" data-fit="prices">
+          <h2><span>Gold &amp; Silver</span><small>{{ cfg.currency.code }}</small></h2>
+          {% if prices.available %}
+          <table>
+            <tr><td><b>GOLD (24K)</b></td><td class="num">{{ money(prices.gold_gram) }} / g</td><td class="num">{{ money(prices.gold_tola) }} / tola</td></tr>
+            <tr><td><b>SILVER</b></td><td class="num">{{ money(prices.silver_gram) }} / g</td><td class="num">{{ money(prices.silver_tola) }} / tola</td></tr>
+          </table>
+          <div class="src"><b>Rates of {{ prices.rate_date.strftime('%d %b %Y') }}</b>{% if not prices.is_today %} ({{ prices.note }}){% endif %} · {{ prices.source }}</div>
+          {% else %}
+          <table>
+            <tr><td><b>GOLD (24K)</b></td><td class="num">unavailable</td></tr>
+            <tr><td><b>SILVER</b></td><td class="num">unavailable</td></tr>
+          </table>
+          <div class="src">{{ prices.note }} Source checked: {{ prices.source }}.</div>
+          {% endif %}
+        </section>{% endif %}
+
+        {% if on.weather %}<section class="weather" data-fit="weather">
+          <h2><span>{{ cfg.location.city }} Weather</span><small>today</small></h2>
+          {% if weather.available %}<table><tr><td>Low / High</td><td class="num">{{ weather.min }}° / {{ weather.max }}°C</td></tr>
+          <tr><td>Chance of rain</td><td class="num">{{ weather.rain }}%</td></tr>
+          <tr><td>Sunrise / Sunset</td><td class="num">{{ weather.sunrise }} / {{ weather.sunset }}</td></tr></table>
+          {% if weather.note %}<div class="src"><b>{{ weather.note }}</b></div>{% endif %}
+          <div class="src">Forecast: Open-Meteo</div>
+          {% else %}<div class="src">{{ weather.note }}</div>{% endif %}
+        </section>{% endif %}
+
+        {% if on.habits %}<section class="habits" data-fit="habits">
+          <h2><span>{{ habits.heading }}</span></h2>
+          <ul>{% for h in habits["items"] %}<li><span class="box"></span>{{ h }}</li>{% endfor %}</ul>
+        </section>{% endif %}
+
+  {% if on.journal %}<section class="journal" data-fit="journal">
+        <h2><span>Journal Prompt</span></h2>
+        <p class="q">{{ journal.text }}</p>
+        <div class="lines"><div class="writeline"></div><div class="writeline"></div><div class="writeline"></div></div>
+      </section>{% endif %}
+      </aside>
+    </div>
+
+    <div class="bottom-row">
+      {% if on.yoga %}<section class="yoga" data-fit="yoga">
+        <h2><span>Yoga Pose of the Day</span><small>{{ yoga.minutes }} minutes · beginner</small></h2>
+        <div>{{ yoga.svg|safe }}<div class="pose">{{ yoga.sanskrit }}<br><i>{{ yoga.english }}</i></div></div>
+        <div>
+          <ol>{% for st in yoga.steps %}<li>{{ st }}</li>{% endfor %}</ol>
+        </div>
+        <div>
+          <p><b>Breathe:</b> {{ yoga.breathing }}</p>
+          <p><b>Benefit:</b> {{ yoga.benefits }}</p>
+          <p><b>Easier:</b> {{ yoga.modify }} <b>Care:</b> {{ yoga.caution }}</p>
+        </div>
+      </section>{% endif %}
+    </div>
+  </div>
+  <div class="folio"><span>{{ cfg.newspaper.name }} · {{ date_short }}</span><span>Links in the PDF are clickable · Generated {{ generated }}</span><span>Page 2 of 2</span></div>
+</div>
+</body>
+</html>
