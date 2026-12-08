@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>THE DAILY BRIEF · Monday, 7 December 2026</title>
+<style>/* The Daily Brief: traditional-minimalist print stylesheet.
+   Values in double curly braces come from config.json "appearance". */
+@font-face { font-family: "Playfair Display"; src: url("file:///C:/Users/HP/Downloads/the-daily-brief/the-daily-brief/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; }
+@font-face { font-family: "Source Serif 4"; src: url("file:///C:/Users/HP/Downloads/the-daily-brief/the-daily-brief/fonts/SourceSerif4.ttf"); font-weight: 200 900; }
+@font-face { font-family: "Source Serif 4"; src: url("file:///C:/Users/HP/Downloads/the-daily-brief/the-daily-brief/fonts/SourceSerif4-Italic.ttf"); font-style: italic; font-weight: 200 900; }
+@font-face { font-family: "Amiri Quran"; src: url("file:///C:/Users/HP/Downloads/the-daily-brief/the-daily-brief/fonts/AmiriQuran-Regular.ttf"); }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("file:///C:/Users/HP/Downloads/the-daily-brief/the-daily-brief/fonts/NotoNastaliqUrdu.ttf"); font-weight: 400 700; }
+
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #FFFDF8; color: #1A1A1A; }
+body { font-family: "Source Serif 4", Georgia, serif; font-size: 8.5pt; line-height: 1.32;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; hyphens: auto; }
+a { color: inherit; text-decoration: none; }
+
+.page { width: 210mm; height: 297mm; padding: 10mm; overflow: hidden; position: relative;
+        display: flex; flex-direction: column; break-after: page; page-break-after: always; }
+.page:last-child { break-after: auto; page-break-after: auto; }
+.inner { flex: 1; display: flex; flex-direction: column; min-height: 0; gap: 2.2mm; }
+
+/* ---------- masthead ---------- */
+.masthead { text-align: center; border-bottom: 2.5px double #1A1A1A; padding-bottom: 1.6mm; }
+.dateline { display: flex; justify-content: space-between; font-size: 7pt; letter-spacing: .06em; text-transform: uppercase;
+            border-top: 1px solid #1A1A1A; border-bottom: .5px solid #1A1A1A; padding: .7mm 0; margin-top: 1.2mm; }
+.name { font-family: "Playfair Display", serif; font-weight: 800; font-size: 34pt; letter-spacing: .04em; line-height: 1.05; }
+.tagline { font-style: italic; font-size: 9pt; margin-top: .4mm; }
+.runninghead { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2.5px double #1A1A1A;
+               padding-bottom: 1mm; font-size: 7pt; text-transform: uppercase; letter-spacing: .06em; }
+.runninghead .name { font-size: 15pt; letter-spacing: .03em; }
+.folio { position: absolute; bottom: 4.5mm; left: 10mm; right: 10mm; display: flex;
+         justify-content: space-between; font-size: 6.5pt; color: #444; border-top: .5px solid #999; padding-top: .6mm; }
+
+/* ---------- section headings ---------- */
+h2 { font-family: "Playfair Display", serif; font-size: 10.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+     border-bottom: 1px solid #1A1A1A; padding-bottom: .5mm; margin-bottom: 1.4mm; display: flex; justify-content: space-between; align-items: baseline; }
+h2 small { font-family: "Source Serif 4"; font-size: 6.5pt; font-weight: 400; letter-spacing: .02em; text-transform: none; color: #444; }
+.urdu-label { font-family: "Noto Nastaliq Urdu"; font-size: 8pt; letter-spacing: 0; text-transform: none; font-weight: 400; }
+
+/* ---------- Quran ---------- */
+.quran { border: 1.6px solid #1A1A1A; outline: .5px solid #1A1A1A; outline-offset: 1px; padding: 2mm 3mm 1.6mm; }
+.quran h2 { border-bottom: .5px solid #1A1A1A; }
+.ayah { font-family: "Amiri Quran", serif; direction: rtl; text-align: center; font-size: 19pt; line-height: 2.05; margin: 0 0 .4mm; }
+.ref { text-align: center; font-family: "Noto Nastaliq Urdu"; direction: rtl; font-size: 8pt; line-height: 1.9; color: #333; }
+.urdu { font-family: "Noto Nastaliq Urdu"; direction: rtl; text-align: right; }
+.translation { font-size: 10.5pt; line-height: 2.0; text-align: center; border-bottom: .5px solid #999; padding-bottom: .8mm; margin-bottom: 1mm; }
+.roots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 3mm; direction: rtl; }
+.root { font-size: 7.6pt; line-height: 1.85; border-left: .5px solid #bbb; padding-left: 2mm; }
+.root:last-child { border-left: none; }
+.root .letters { font-family: "Amiri Quran"; font-size: 10.6pt; font-weight: 700; }
+.root b { font-weight: 700; }
+.reflect { display: grid; grid-template-columns: 2fr 1fr; gap: 3mm; direction: rtl; margin-top: 1mm; border-top: .5px solid #999; padding-top: .8mm; }
+.reflect p { font-size: 8.1pt; line-height: 1.9; }
+.lesson { border: 1px solid #1A1A1A; padding: 0 2mm; }
+.qnote { font-size: 5.8pt; color: #555; text-align: center; margin-top: .4mm; line-height: 1.25; }
+.qnote .urdu { text-align: center; font-size: 6pt; line-height: 1.8; }
+
+/* ---------- news ---------- */
+.news-row { flex: 1; min-height: 0; display: grid; grid-template-columns: 2fr 1fr; gap: 0 4mm; }
+.news-row > section { min-height: 0; display: flex; flex-direction: column; }
+.news-row > section + section { border-left: .5px solid #1A1A1A; padding-left: 4mm; }
+.cols { flex: 1; min-height: 0; overflow: hidden; column-fill: auto; column-gap: 4mm; column-rule: .5px solid #bbb; }
+.cols-2 { column-count: 2; } .cols-3 { column-count: 3; } .cols-1 { column-count: 1; }
+.story { break-inside: avoid-column; margin-bottom: 2mm; padding-bottom: 1.6mm; border-bottom: .5px solid #ccc; }
+.story:last-child { border-bottom: none; }
+.story h3 { font-family: "Playfair Display", serif; font-size: 10.5pt; line-height: 1.15; font-weight: 700; margin-bottom: .6mm; }
+.story.lead h3 { font-size: 12.5pt; }
+.meta { font-size: 6.6pt; color: #333; text-transform: uppercase; letter-spacing: .03em; margin-bottom: .6mm; }
+.tag { border: .5px solid #1A1A1A; padding: 0 .8mm; margin-left: .8mm; font-size: 6pt; }
+.tag.solid { background: #1A1A1A; color: #FFF; }
+.story p { text-align: justify; }
+.explain { margin-top: .6mm; font-size: 8.0pt; }
+.explain dt { font-weight: 700; display: inline; } .explain dd { display: inline; } .explain dd::after { content: ""; display: block; }
+.link { font-size: 6.2pt; color: #444; margin-top: .5mm; word-break: break-all; font-style: italic; }
+.empty { font-style: italic; color: #444; }
+
+/* ---------- back page ---------- */
+.tech { flex: 0 0 auto; }
+.tech .cols { flex: none; height: auto; column-fill: balance; }
+.mid-row { display: grid; grid-template-columns: 2fr 1fr; gap: 0 4mm; flex: 1; min-height: 0; }
+.mid-row > * { min-height: 0; overflow: hidden; }
+.side { border-left: .5px solid #1A1A1A; padding-left: 4mm; display: flex; flex-direction: column; gap: 2.4mm; }
+.garden { display: flex; flex-direction: column; }
+.garden .gcols { column-count: 2; column-gap: 4mm; column-rule: .5px solid #bbb; column-fill: auto; flex: 1; min-height: 0; overflow: hidden; }
+.garden p, .garden li { margin-bottom: .9mm; text-align: justify; }
+.garden ul { list-style: none; }
+.garden .k { font-weight: 700; font-variant: small-caps; letter-spacing: .03em; }
+.garden figure { break-inside: avoid; text-align: center; margin: .5mm 0 1mm; }
+.garden figure svg { width: 42mm; height: 28mm; }
+.garden figcaption { font-size: 6.2pt; font-style: italic; }
+.task { border: 1px solid #1A1A1A; padding: 1mm 1.5mm; break-inside: avoid; margin-bottom: 1mm; }
+.season { font-style: italic; }
+
+.weather table, .prices table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.weather td, .prices td { padding: .4mm 0; border-bottom: .5px solid #ccc; }
+.weather td.num, .prices td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.weather .src, .prices .src { font-size: 6.2pt; color: #444; margin-top: .6mm; }
+
+.habits ul { list-style: none; column-count: 1; }
+.habits li { display: flex; align-items: center; gap: 2mm; padding: .55mm 0; border-bottom: .5px dotted #bbb; font-size: 9.0pt; }
+.box { width: 3.6mm; height: 3.6mm; border: 1px solid #1A1A1A; flex: none; }
+
+.bottom-row { flex: none; border-top: 1px solid #1A1A1A; padding-top: 1.6mm; }
+.yoga { display: grid; grid-template-columns: 44mm 1fr 1fr; gap: 0 4mm; }
+.yoga h2 { grid-column: 1 / -1; }
+.yoga svg { width: 44mm; height: 29mm; }
+.yoga .pose { font-family: "Playfair Display"; font-size: 10pt; font-weight: 700; line-height: 1.1; }
+.yoga .pose i { font-weight: 400; font-size: 8pt; }
+.yoga ol { padding-left: 3.5mm; margin: .5mm 0; }
+.yoga p { margin-bottom: .4mm; }
+.journal { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.journal .lines { flex: 1; display: flex; flex-direction: column; min-height: 30mm; max-height: 42mm; }
+.journal .q { font-style: italic; font-size: 9.5pt; line-height: 1.35; margin-bottom: 1mm; }
+.writeline { border-bottom: .7px solid #1A1A1A; flex: 1; min-height: 9mm; }
+
+.demo { position: absolute; top: 5.5mm; left: 0; right: 0; text-align: center; font-size: 7pt; font-weight: 700; letter-spacing: .2em; }</style>
+</head>
+<body>
+
+
+<!-- ======================= PAGE 1: FRONT ======================= -->
+<div class="page" id="page1">
+  <div class="demo">DEMO EDITION · SAMPLE NEWS TEXT · NOT REAL REPORTING</div>
+  <div class="inner">
+    <header class="masthead">
+      <div class="name">THE DAILY BRIEF</div>
+      <div class="tagline">Understand the World. Prepare for Tomorrow.</div>
+      <div class="dateline"><span>Islamabad · Monday, 7 December 2026</span><span>Faith · World · Pakistan</span><span>Edition Vol. 2026 · No. 341</span></div>
+    </header>
+
+    
+    <section class="quran" data-fit="quran">
+      <h2><span>Quranic Reflection of the Day</span><span class="urdu-label">تدبرِ قرآن</span></h2>
+      <div class="ayah">وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌۖ أُجِيبُ دَعۡوَةَ ٱلدَّاعِ إِذَا دَعَانِۖ فَلۡيَسۡتَجِيبُواْ لِي وَلۡيُؤۡمِنُواْ بِي لَعَلَّهُمۡ يَرۡشُدُونَ</div>
+      <div class="ref">سورۃ البقرة (2:186)</div>
+      <div class="urdu translation">اور اے نبیؐ، میرے بندے اگر تم سے میرے متعلق پوچھیں، تو اُنہیں بتا دو کہ میں ان سے قریب ہی ہوں پکارنے والا جب مجھے پکارتا ہے، میں اُس کی پکار سنتا اور جواب دیتا ہوں لہٰذا انہیں چاہیے کہ میری دعوت پر لبیک کہیں اور مجھ پر ایمان لائیں یہ بات تم اُنہیں سنا دو، شاید کہ وہ راہ راست پالیں</div>
+      <div class="roots urdu">
+        
+        <div class="root">
+          <div><span class="letters">ق ر ب</span> · <b>قريب</b></div>
+          <div><b>لغوی معنی:</b> نزدیک ہونا</div>
+          <div><b>آیت میں:</b> اللہ بندے سے قریب ہے</div>
+          <div><b>نکتہ:</b> یہاں جواب میں &#39;کہہ دو&#39; نہیں آیا، براہ راست &#39;میں قریب ہوں&#39; فرمایا گیا: درمیان میں کوئی واسطہ نہیں۔</div>
+        </div>
+        
+        <div class="root">
+          <div><span class="letters">د ع و</span> · <b>دعوة الداع</b></div>
+          <div><b>لغوی معنی:</b> پکارنا، بلانا</div>
+          <div><b>آیت میں:</b> پکارنے والے کی پکار</div>
+          <div><b>نکتہ:</b> دعا اور دعوت ایک ہی مادے سے ہیں: بندہ پکارتا ہے اور اللہ بندے کو پکارتا ہے (فليستجيبوا لي)۔</div>
+        </div>
+        
+        <div class="root">
+          <div><span class="letters">ر ش د</span> · <b>يرشدون</b></div>
+          <div><b>لغوی معنی:</b> صحیح راستہ پا لینا، سمجھ میں پختگی</div>
+          <div><b>آیت میں:</b> تاکہ وہ راہ راست پر آئیں</div>
+          <div><b>نکتہ:</b> رشد گمراہی (غَیّ) کا الٹ ہے؛ دعا کا نتیجہ سمجھ دار عمل ہے۔</div>
+        </div>
+        
+      </div>
+      <div class="reflect urdu">
+        <p><b>تدبر:</b> دعا ایک طرفہ درخواست نہیں: اللہ پکار سنتا ہے اور بندے سے بھی پکار کا جواب چاہتا ہے۔ قبولیت اور فرمانبرداری ساتھ ساتھ چلتے ہیں۔</p>
+        <p class="lesson"><b>آج کا عملی سبق:</b> آج اپنی ایک ضرورت کے لیے دعا کریں اور ساتھ ہی ایک ایسا عمل طے کریں جو اللہ کی پکار کا جواب ہو۔</p>
+      </div>
+      <div class="qnote"><div class="urdu">ترجمہ: سید ابوالاعلیٰ مودودیؒ (تفہیم القرآن) · لغوی معانی کا خلاصہ کلاسیکی عربی لغات (مفردات راغب، لسان العرب، Lane&#39;s Lexicon) سے لیا گیا ہے؛ تدبر اور سبق ادارتی ہیں، تفسیر نہیں۔</div>Arabic: Uthmani script via quranenc.com · Urdu: Maududi, Tafheem-ul-Quran · quran-json (CC BY-SA 4.0)</div>
+    </section>
+    
+
+    <div class="news-row">
+      <section>
+        <h2><span>World Affairs &amp; Policy Watch</span><small>last 24 h · 4 stories</small></h2>
+        <div class="cols cols-2" data-fit="world">
+          
+<article class="story lead">
+  <h3><a href="https://example.com/world/sample-digital-id">Sample: Regional bloc proposes common digital identity standard</a></h3>
+  <div class="meta">Sample Wire · 07 Dec 2026<span class="tag">Report</span><span class="tag">Policy: Approved</span></div>
+  <p>Placeholder text. A real story would describe the proposal, the organisation behind it, the stated aim, and the questions raised by privacy researchers. The policy stage label is detected automatically from words such as proposed, approved or implemented.</p>
+  
+  <div class="link">example.com/world/sample-digital-id</div>
+</article>
+
+<article class="story">
+  <h3><a href="https://example.com/analysis/sample-debt">Analysis: Sample essay on debt relief for developing countries</a></h3>
+  <div class="meta">Sample Review · 07 Dec 2026<span class="tag solid">Analysis</span></div>
+  <p>Placeholder analysis text. Analysis and opinion pieces are labelled clearly so they are not confused with factual reporting.</p>
+  
+  <div class="link">example.com/analysis/sample-debt</div>
+</article>
+
+<article class="story">
+  <h3><a href="https://example.com/world/sample-seed-framework">Sample: International body opens consultation on a seed-labelling framework</a></h3>
+  <div class="meta">Sample Wire · 07 Dec 2026<span class="tag">Report</span><span class="tag">Policy: Proposed</span></div>
+  <p>This is placeholder text used to test the layout. It imitates the length of a real news summary so the newspaper can be checked for fit. A real edition replaces it with the summary published in the RSS feed of a trusted source, together with the publisher&#39;s name, the date and a link to the original article.</p>
+  
+  <div class="link">example.com/world/sample-seed-framework</div>
+</article>
+
+<article class="story">
+  <h3><a href="https://example.com/world/sample-climate-finance">Sample: Ministers approve climate adaptation fund rules after long talks</a></h3>
+  <div class="meta">Sample Times · 07 Dec 2026<span class="tag">Report</span></div>
+  <p>Placeholder paragraph for layout testing. In a real edition this space holds a concise summary that helps the reader understand the development without opening social media. It includes the stated objective of the policy and, where the source reports it, the expected effect on households, farmers and prices.</p>
+  
+  <div class="link">example.com/world/sample-climate-finance</div>
+</article>
+
+        </div>
+      </section>
+      <section>
+        <h2><span>Pakistan Watch</span><small>3 stories</small></h2>
+        <div class="cols cols-1" data-fit="pakistan">
+          
+<article class="story">
+  <h3><a href="https://example.com/pakistan/sample-seed-act">Sample: Cabinet approves amendments to seed registration rules</a></h3>
+  <div class="meta">Sample Daily · 07 Dec 2026<span class="tag">Report</span></div>
+  <p>Placeholder text for the Pakistan Watch column. A real edition would explain the decision, which ministry introduced it and how it may affect farmers who save and exchange seeds.</p>
+  
+  <div class="link">example.com/pakistan/sample-seed-act</div>
+</article>
+
+<article class="story">
+  <h3><a href="https://example.com/pakistan/sample-wheat">Sample: Provinces set wheat procurement targets for the coming season</a></h3>
+  <div class="meta">Sample Recorder · 07 Dec 2026<span class="tag">Report</span></div>
+  <p>Placeholder text. Real stories in this column prioritise agriculture, water, energy, the economy and public welfare, with special attention to ordinary households.</p>
+  
+  <div class="link">example.com/pakistan/sample-wheat</div>
+</article>
+
+<article class="story">
+  <h3><a href="https://example.com/pakistan/sample-water">Sample: Water authority announces canal closure schedule</a></h3>
+  <div class="meta">Sample Daily · 07 Dec 2026<span class="tag">Report</span></div>
+  <p>Placeholder text to test spacing and line breaks in a narrow column of the front page.</p>
+  
+  <div class="link">example.com/pakistan/sample-water</div>
+</article>
+
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="folio"><span>THE DAILY BRIEF · 07 Dec 2026</span><span>Labels: Report = factual news · Analysis/Opinion = interpretation · Policy stage auto-detected from the text</span><span>Page 1 of 2</span></div>
+</div>
+
+<!-- ======================= PAGE 2: BACK ======================= -->
+<div class="page" id="page2">
+  <div class="inner">
+    <header class="runninghead"><span class="name">THE DAILY BRIEF</span><span>Knowledge &amp; Self-Reliance</span><span>Monday, 7 December 2026</span></header>
+
+    <section class="tech">
+      <h2><span>Technology &amp; Science</span><small>3 stories</small></h2>
+      <div class="cols cols-3" data-fit="tech">
+        
+<article class="story">
+  <h3><a href="https://example.com/science/sample-drought-wheat">Sample: Researchers report drought-tolerant wheat trial results</a></h3>
+  <div class="meta">Sample Science · 07 Dec 2026<span class="tag">Report</span></div>
+  <p>Placeholder science summary. A real story would describe the finding, who published it and why it matters for food security, with a link to the original publication.</p>
+  
+  <div class="link">example.com/science/sample-drought-wheat</div>
+</article>
+
+<article class="story">
+  <h3><a href="https://example.com/tech/sample-ai-model">Sample: Open AI model runs on low-cost phones</a></h3>
+  <div class="meta">Sample Tech Review · 07 Dec 2026<span class="tag">Report</span></div>
+  <p>Placeholder technology summary used for layout testing. Real editions choose two or three substantial stories rather than many short headlines.</p>
+  
+  <div class="link">example.com/tech/sample-ai-model</div>
+</article>
+
+<article class="story">
+  <h3><a href="https://example.com/space/sample-mission">Sample: Space agency releases first images from a new Earth-observation satellite</a></h3>
+  <div class="meta">Sample Space Agency · 07 Dec 2026<span class="tag">Report</span></div>
+  <p>Placeholder text. Official research institutions are given slightly higher priority as primary sources.</p>
+  
+  <div class="link">example.com/space/sample-mission</div>
+</article>
+
+      </div>
+    </section>
+
+    <div class="mid-row">
+      <section class="garden" data-fit="garden">
+        <h2><span>Kitchen Gardening · Islamabad Edition</span><small>December</small></h2>
+        <div class="gcols">
+          <p class="season">Early winter. Days 15-19°C, nights 2-5°C; first frosts possible late December.</p>
+          <div class="task"><span class="k">This week's task:</span> Pile fallen autumn leaves into a leaf-mould heap; Islamabad&#39;s trees give plenty now.</div>
+          <ul>
+            <li><span class="k">Sow directly:</span> Spinach, coriander and lettuce in the sunniest sheltered spot, Peas only in mild, sunny gardens.</li>
+            <li><span class="k">Transplant:</span> Onion seedlings, Bare-root fruit trees: fig, peach, plum, apricot, persimmon, pomegranate, grape.</li>
+            <li><span class="k">Nursery trays:</span> Late December: tomato and chilli in trays indoors.</li>
+            <li><span class="k">Harvest now:</span> Spinach, Methi, Radish, Turnip, Carrot, Cauliflower, Cabbage, Lettuce.</li>
+          </ul>
+          <p><span class="k">Water &amp; sun:</span> Water every 4-5 days in the late morning; avoid evening watering. Keep frost covers ready.</p>
+          <figure><svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1A1A1A" stroke-width="1.4">
+<path d="M28 20 L28 76 L92 76 L92 20"/>
+<path d="M28 34 L92 34"/><path d="M28 46 L92 46"/><path d="M28 58 L92 58"/><path d="M28 68 L92 68"/>
+<path d="M34 40 l4 -3 l4 3 M52 40 l4 -3 l4 3 M70 40 l4 -3 l4 3" stroke-width="1"/>
+<path d="M34 63 l4 -3 l4 3 M52 63 l4 -3 l4 3 M70 63 l4 -3 l4 3" stroke-width="1"/>
+<g font-family="serif" font-size="6.5" fill="#1A1A1A" stroke="none"><text x="95" y="31">brown</text><text x="95" y="43">green</text><text x="95" y="55">brown</text><text x="95" y="66">green</text><text x="2" y="50">2 : 1</text></g>
+<path d="M60 14 L60 4 M56 8 L60 4 L64 8"/>
+</svg><figcaption>Vermicompost</figcaption></figure>
+          <p><span class="k">Vermicompost:</span> Red wiggler worms (Eisenia fetida) are sold by many nurseries and online sellers in Pakistan. Keep them in a shaded tub with moist shredded paper and kitchen scraps. Use the finished castings at 1-2 handfuls per pot monthly, or 1 part castings to 4 parts soil for seedlings.</p>
+          <p><span class="k">Prevent pests the organic way:</span> Check leaf undersides twice a week. Wash aphids off with a strong water jet, hand-pick caterpillars, and use yellow sticky cards for whitefly. Grow coriander, marigold and basil between vegetables to attract helpful insects. Healthy soil and correct spacing prevent most problems.</p>
+          <p><span class="k">Direct sowing or transplanting:</span> Root crops (carrot, radish, turnip), peas, beans, okra, spinach and coriander dislike being moved: sow them directly. Tomato, chilli, capsicum, brinjal, cabbage, cauliflower and onion are best raised in trays and transplanted at 4-6 true leaves, in the evening. Sow seeds about 2-3 times as deep as their size.</p>
+          <p><span class="k">Soil:</span> Pot mix: 1 part garden soil, 1 part compost or leaf mould, 1 part river sand or coco peat.</p>
+          <p><span class="k">Safety:</span> never put fresh manure near growing vegetables; use only well-rotted manure or compost.</p>
+          <p><span class="k">Where to buy:</span> Seeds and seedlings: local nurseries and seed shops, the NARC (National Agricultural Research Centre, Park Road) outlet when stocked, and established Pakistani seed companies. Prefer open-pollinated (desi) varieties if you want to save your own seeds.</p>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="prices" data-fit="prices">
+          <h2><span>Gold &amp; Silver</span><small>PKR</small></h2>
+          
+          <table>
+            <tr><td><b>GOLD (24K)</b></td><td class="num">unavailable</td></tr>
+            <tr><td><b>SILVER</b></td><td class="num">unavailable</td></tr>
+          </table>
+          <div class="src">Demo edition: prices not fetched. Source checked: Business Recorder / Sarafa associations.</div>
+          
+        </section>
+
+        <section class="weather" data-fit="weather">
+          <h2><span>Islamabad Weather</span><small>today</small></h2>
+          <div class="src">Demo edition: forecast not fetched.</div>
+        </section>
+
+        <section class="habits" data-fit="habits">
+          <h2><span>My Daily Habit Tracker</span></h2>
+          <ul><li><span class="box"></span>Wake up</li><li><span class="box"></span>Tahajjud</li><li><span class="box"></span>Fajr</li><li><span class="box"></span>Quran</li><li><span class="box"></span>Soaked figs + iron</li><li><span class="box"></span>Sunlight</li><li><span class="box"></span>Yoga</li><li><span class="box"></span>Oil pulling</li><li><span class="box"></span>Protein-rich breakfast (20g)</li></ul>
+        </section>
+
+  <section class="journal" data-fit="journal">
+        <h2><span>Journal Prompt</span></h2>
+        <p class="q">Which habit on my tracker was hardest this week, and what makes it hard?</p>
+        <div class="lines"><div class="writeline"></div><div class="writeline"></div><div class="writeline"></div></div>
+      </section>
+      </aside>
+    </div>
+
+    <div class="bottom-row">
+      <section class="yoga" data-fit="yoga">
+        <h2><span>Yoga Pose of the Day</span><small>2 minutes · beginner</small></h2>
+        <div><svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="2" y1="78" x2="118" y2="78" stroke-width="1" stroke="#777"/><line x1="28" y1="72" x2="62" y2="50"/><line x1="62" y1="50" x2="82" y2="44"/><line x1="82" y1="44" x2="86" y2="76"/><line x1="62" y1="50" x2="82" y2="44"/><line x1="82" y1="44" x2="86" y2="76"/><line x1="28" y1="72" x2="42" y2="75"/><line x1="42" y1="75" x2="56" y2="76"/><line x1="28" y1="72" x2="42" y2="75"/><line x1="42" y1="75" x2="56" y2="76"/><circle cx="18" cy="71" r="5.5" fill="#FFFDF8"/></svg><div class="pose">Setu Bandha Sarvangasana<br><i>Bridge Pose</i></div></div>
+        <div>
+          <ol><li>Lie on your back, knees bent, feet flat and hip-width apart.</li><li>Press into the feet and lift the hips slowly.</li><li>Keep arms on the floor beside you; lower one vertebra at a time.</li></ol>
+        </div>
+        <div>
+          <p><b>Breathe:</b> Inhale to lift, hold 3-5 breaths, exhale to lower.</p>
+          <p><b>Benefit:</b> Strengthens back and hips; opens the chest after long sitting.</p>
+          <p><b>Easier:</b> Place a firm cushion under the sacrum for a supported bridge. <b>Care:</b> Do not turn the head while in the pose; avoid with neck injury.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="folio"><span>THE DAILY BRIEF · 07 Dec 2026</span><span>Links in the PDF are clickable · Generated 07 Dec 2026 21:19 PKT</span><span>Page 2 of 2</span></div>
+</div>
+</body>
+</html>
